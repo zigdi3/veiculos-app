@@ -1,4 +1,5 @@
 import express, { Application } from 'express';
+import cors from 'cors';
 import { VehicleController } from './controller/VehicleController';
 import { initDatabase } from './database';
 
@@ -8,6 +9,7 @@ export const App = async (): Promise<Application> => {
   const app = express();
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
+  app.use(cors());
 
   const vehicleController = new VehicleController(dataSource);
 
